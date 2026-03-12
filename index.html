@@ -18,7 +18,40 @@
         function getHumanChoise() {
             return prompt("Enter your choise:").toLowerCase();
         }
-        
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound(humanChoise, computerChoice) {
+            if ((humanChoise == "rock" && computerChoice == "scissors")
+            || (humanChoise == "paper" && computerChoice == "rock")
+            || (humanChoise == "scissors" && computerChoice == "paper")) {
+                humanScore++;
+                console.log("You win!");
+
+            } 
+            else if ((humanChoise == "rock" && computerChoice == "paper")
+            || (humanChoise == "paper" && computerChoice == "scissors")
+            || (humanChoise == "scissors" && computerChoice == "rock")) {
+                computerScore++;
+                console.log("You lose!");
+            }
+            else {
+                console.log("Draw!");
+            }
+        }
+
+        function playGame(){
+            playRound(getHumanChoise(), getComputerChoise());
+            playRound(getHumanChoise(), getComputerChoise());
+            playRound(getHumanChoise(), getComputerChoise());
+            playRound(getHumanChoise(), getComputerChoise());
+            playRound(getHumanChoise(), getComputerChoise());
+            console.log("Your score: " + humanScore + "\nComputer score: " + computerScore);
+        }
+
+        playGame();
+
     </script>
 </body>
 </html>
