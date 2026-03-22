@@ -6,6 +6,13 @@
     <title>Document</title>
 </head>
 <body>
+
+    <button id="rock">Rock</button>
+    <button id="paper">Paper</button>
+    <button id="scissors">Scissors</button>
+    <div id="round-result"></div>
+    <div id="score"></div>
+
     <script>
 
         function getComputerChoise() {
@@ -22,35 +29,45 @@
         let humanScore = 0;
         let computerScore = 0;
 
-        function playRound(humanChoise, computerChoice) {
-            if ((humanChoise == "rock" && computerChoice == "scissors")
-            || (humanChoise == "paper" && computerChoice == "rock")
-            || (humanChoise == "scissors" && computerChoice == "paper")) {
-                humanScore++;
-                console.log("You win!");
+        const roundResult = document.querySelector("#round-result");
+        const score = document.querySelector("#score");
 
+        function playRound(event) {
+            const computerChoice = getComputerChoise();
+            if ((event.target.id == "rock" && computerChoice == "scissors")
+            || (event.target.id == "paper" && computerChoice == "rock")
+            || (event.target.id == "scissors" && computerChoice == "paper")) {
+                humanScore++;
+                roundResult.textContent = "You win!";
             } 
-            else if ((humanChoise == "rock" && computerChoice == "paper")
-            || (humanChoise == "paper" && computerChoice == "scissors")
-            || (humanChoise == "scissors" && computerChoice == "rock")) {
+            else if ((event.target.id == "rock" && computerChoice == "paper")
+            || (event.target.id == "paper" && computerChoice == "scissors")
+            || (event.target.id == "scissors" && computerChoice == "rock")) {
                 computerScore++;
-                console.log("You lose!");
+                roundResult.textContent = "You lose!";
             }
             else {
-                console.log("Draw!");
+                roundResult.textContent = "Draw!";
+            }
+
+            score.textContent = "Your current score: " + humanScore + " Computer current score: " + computerScore;
+            
+            if (humanScore == 5) {
+                score.textContent = "You win the game!";
+                humanScore = 0;
+                computerScore = 0;
+            } else if (computerScore == 5) {
+                score.textContent = "Computer win the game!";
+                humanScore = 0;
+                computerScore = 0;
             }
         }
+        
+        const buttons = document.querySelectorAll("button");
 
-        function playGame(){
-            playRound(getHumanChoise(), getComputerChoise());
-            playRound(getHumanChoise(), getComputerChoise());
-            playRound(getHumanChoise(), getComputerChoise());
-            playRound(getHumanChoise(), getComputerChoise());
-            playRound(getHumanChoise(), getComputerChoise());
-            console.log("Your score: " + humanScore + "\nComputer score: " + computerScore);
-        }
-
-        playGame();
+        buttons.forEach(button => {
+            button.addEventListener("click", playRound);
+        });
 
     </script>
 </body>
